@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+dist/
+build/
+*.pyc
+.env
+logs/
+data/*
+!data/examples/
+!data/examples/sample_article.json

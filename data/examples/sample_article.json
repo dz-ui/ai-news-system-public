@@ -1,0 +1,11 @@
+{
+  "title": "OpenAI releases new embeddings guidance for structured retrieval",
+  "source": "sample-news",
+  "body": "The team improved retrieval quality by tightening chunk size, adding reranking, and using prompt instructions that force citations. The article also mentions observability, query logs, and regression checks for answer quality.",
+  "published_at": "2026-04-03T10:00:00+00:00",
+  "tags": [
+    "openai",
+    "retrieval",
+    "evaluation"
+  ]
+}
