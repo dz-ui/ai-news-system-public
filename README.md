@@ -6,6 +6,7 @@ This repository is intentionally limited. It shows:
 
 - the product direction
 - the public-safe FastAPI demo layer
+- the first Flutter web client module
 - selected architecture and MVP documents
 - a small public-safe test suite
 
@@ -15,6 +16,8 @@ It does not include the full private ingestion, verification, ranking, knowledge
 
 - `app/`
   Small FastAPI demo for article ingestion and lightweight retrieval.
+- `apps/web/`
+  Flutter web MVP with feed, article detail, and grounded `/ask` panel.
 - `tests/`
   Public-safe tests for the demo layer.
 - `docs/`
@@ -34,6 +37,7 @@ It does not include the full private ingestion, verification, ranking, knowledge
 
 ## Demo Endpoints
 
+- `GET /articles`
 - `POST /articles`
 - `POST /ask`
 - `GET /articles/{article_id}`
@@ -46,6 +50,14 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
+```
+
+## Web Client
+
+```bash
+cd apps\web
+flutter pub get
+flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000
 ```
 
 ## Render

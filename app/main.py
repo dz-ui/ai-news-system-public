@@ -30,6 +30,26 @@ def health() -> dict:
     return {"status": "ok"}
 
 
+@app.get("/articles")
+def list_articles() -> list[dict]:
+    articles = sorted(
+        repo.list_articles(),
+        key=lambda article: article.published_at,
+        reverse=True,
+    )
+    return [
+        {
+            "article_id": article.article_id,
+            "title": article.title,
+            "source": article.source,
+            "published_at": article.published_at,
+            "tags": article.tags,
+            "excerpt": article.body[:220],
+        }
+        for article in articles
+    ]
+
+
 @app.post("/articles")
 def ingest_article(payload: ArticleIn) -> dict:
     article = service.ingest_article(
@@ -53,6 +73,7 @@ def get_article(article_id: str) -> dict:
         "title": article.title,
         "source": article.source,
         "published_at": article.published_at,
+        "body": article.body,
         "tags": article.tags,
     }
 
@@ -73,6 +94,28 @@ def seed_sample_content() -> None:
             "observability, query logs, and regression checks for answer quality."
         ),
         tags=["openai", "retrieval", "langchain"],
+    )
+    service.ingest_article(
+        title="Anthropic expands Claude tooling for agentic developer workflows",
+        source="sample-news",
+        published_at=datetime.now(timezone.utc),
+        body=(
+            "The update emphasizes tool calling, repository context, and evaluation loops "
+            "for coding assistants. Teams are encouraged to separate orchestration, "
+            "observability, and domain-specific memory layers."
+        ),
+        tags=["anthropic", "agents", "developer-tools"],
+    )
+    service.ingest_article(
+        title="Google pushes multimodal search workflows deeper into enterprise research",
+        source="sample-news",
+        published_at=datetime.now(timezone.utc),
+        body=(
+            "Enterprise teams are combining search, summaries, and source-grounded notes "
+            "to reduce repetitive monitoring work. The focus is shifting toward reusable "
+            "knowledge assets instead of one-off article summaries."
+        ),
+        tags=["google", "multimodal", "research"],
     )
 
 

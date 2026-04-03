@@ -92,9 +92,10 @@ class NewsRagService:
                 "chunk_id": item.chunk.chunk_id,
                 "score": item.score,
                 "preview": item.chunk.text[:180],
+                "title": self._repo.get_article(item.chunk.article_id).title,
+                "source": self._repo.get_article(item.chunk.article_id).source,
             }
             for item in top_chunks
         ]
         answer = " ".join(citation["preview"] for citation in citations)
         return {"answer": answer, "citations": citations}
-
